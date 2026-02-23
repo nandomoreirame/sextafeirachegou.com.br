@@ -76,6 +76,7 @@ Example in `index.astro`:
 ---
 // Server-side: no JS shipped for this code
 ---
+
 <Layout>
   <FridayApp client:load />
 </Layout>
@@ -86,7 +87,7 @@ Example in `index.astro`:
 No `tailwind.config.js`. Configuration is CSS-first in `src/styles/global.css`:
 
 ```css
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --font-sans: 'Inter', sans-serif;
@@ -98,7 +99,7 @@ Astro config uses the Vite plugin:
 
 ```js
 // astro.config.mjs
-import tailwindcss from "@tailwindcss/vite";
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   vite: { plugins: [tailwindcss()] },
@@ -140,27 +141,27 @@ Static OG image (1200x630px) for social previews. Configured in `Layout.astro` h
 
 ## Design Tokens (Tailwind)
 
-| Element | Tailwind Classes |
-|---------|-----------------|
-| Friday background | `bg-gradient-to-br from-green-600 to-blue-600` |
-| Not-Friday background | `bg-[#0a0a0a]` |
-| Headline | `text-5xl sm:text-7xl md:text-9xl font-extrabold tracking-tight` |
-| Countdown | `font-mono text-3xl sm:text-5xl md:text-6xl font-bold text-gray-400` |
-| Desperation phrase | `text-red-400` (not-Friday), `text-white opacity-90` (Friday) |
-| Share buttons | Platform colors: Twitter `#1da1f2`, WhatsApp `#25d366`, Copy `gray-600` |
-| Level pills | `rounded-full`, active: `bg-blue-500`, inactive: `bg-gray-800 text-gray-400` |
+| Element               | Tailwind Classes                                                             |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Friday background     | `bg-gradient-to-br from-green-600 to-blue-600`                               |
+| Not-Friday background | `bg-[#0a0a0a]`                                                               |
+| Headline              | `text-5xl sm:text-7xl md:text-9xl font-extrabold tracking-tight`             |
+| Countdown             | `font-mono text-3xl sm:text-5xl md:text-6xl font-bold text-gray-400`         |
+| Desperation phrase    | `text-red-400` (not-Friday), `text-white opacity-90` (Friday)                |
+| Share buttons         | Platform colors: Twitter `#1da1f2`, WhatsApp `#25d366`, Copy `gray-600`      |
+| Level pills           | `rounded-full`, active: `bg-blue-500`, inactive: `bg-gray-800 text-gray-400` |
 
 ## Documentation
 
 All product documentation lives in `docs/`:
 
-| File | Content |
-|------|---------|
-| `BRIEF.md` | Executive summary |
-| `PRD.md` | Full product requirements with user stories, features, edge cases |
-| `MVP-SCOPE.md` | What's in/out of MVP with rationale |
-| `LANDING-PAGE-SPEC.md` | Page structure, layout wireframes, design tokens |
-| `DESIGN-GUIDELINES.md` | Complete design system with component examples |
+| File                   | Content                                                           |
+| ---------------------- | ----------------------------------------------------------------- |
+| `BRIEF.md`             | Executive summary                                                 |
+| `PRD.md`               | Full product requirements with user stories, features, edge cases |
+| `MVP-SCOPE.md`         | What's in/out of MVP with rationale                               |
+| `LANDING-PAGE-SPEC.md` | Page structure, layout wireframes, design tokens                  |
+| `DESIGN-GUIDELINES.md` | Complete design system with component examples                    |
 
 ## Edge Cases to Handle
 

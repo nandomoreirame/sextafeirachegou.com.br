@@ -49,13 +49,13 @@ Memes no Twitter/Instagram, calendários manuais, ou simplesmente perguntam para
 O que significa sucesso para este projeto?
 
 - [x] **Goal 1: Viralização orgânica**
-  → **Métrica:** Visitas únicas por semana | **Target:** 10.000 em 3 meses
+      → **Métrica:** Visitas únicas por semana | **Target:** 10.000 em 3 meses
 
 - [x] **Goal 2: Alto engajamento**
-  → **Métrica:** Tempo médio na página | **Target:** > 20 segundos
+      → **Métrica:** Tempo médio na página | **Target:** > 20 segundos
 
 - [x] **Goal 3: Compartilhamento social**
-  → **Métrica:** Taxa de compartilhamento | **Target:** > 15%
+      → **Métrica:** Taxa de compartilhamento | **Target:** > 15%
 
 ### Non-Goals (Out of Scope)
 
@@ -103,6 +103,7 @@ A semana parece não acabar nunca. Ele perde a noção dos dias quando trabalha 
 [X] High - Usa Slack, Discord, Twitter, Reddit, extensões de navegador
 
 **Quote:**
+
 > "Eu literalmente perco a noção de que dia é quando trabalho de casa. Preciso de algo que me diga com drama se é sexta ou não."
 
 ---
@@ -138,6 +139,7 @@ Trabalhar sozinha em casa é isolante. Ela sente falta da camaradagem de escrit�
 [X] High - Usa Instagram, Twitter, LinkedIn, Notion, Figma
 
 **Quote:**
+
 > "Mesmo trabalhando sozinha, sexta-feira ainda tem um significado. Preciso celebrar isso de alguma forma."
 
 ---
@@ -221,13 +223,13 @@ Como usuário, quero acessar o site e imediatamente ver se é sexta para não pr
 
 **Functional Requirements:**
 
-| ID | Requirement | Priority | Notes |
-|----|-------------|----------|-------|
-| F1.1 | Detectar dia da semana atual | P0 | Usar `new Date().getDay()` com timezone BR |
-| F1.2 | Renderizar tela "É SEXTA" se sexta | P0 | Componente dedicado |
-| F1.3 | Renderizar tela "NÃO É SEXTA" se outro dia | P0 | Componente dedicado |
-| F1.4 | Timezone sempre Brasil (GMT-3) | P0 | Usar Intl.DateTimeFormat ou lib |
-| F1.5 | Sem reload, detecção instantânea | P0 | Client-side rendering |
+| ID   | Requirement                                | Priority | Notes                                      |
+| ---- | ------------------------------------------ | -------- | ------------------------------------------ |
+| F1.1 | Detectar dia da semana atual               | P0       | Usar `new Date().getDay()` com timezone BR |
+| F1.2 | Renderizar tela "É SEXTA" se sexta         | P0       | Componente dedicado                        |
+| F1.3 | Renderizar tela "NÃO É SEXTA" se outro dia | P0       | Componente dedicado                        |
+| F1.4 | Timezone sempre Brasil (GMT-3)             | P0       | Usar Intl.DateTimeFormat ou lib            |
+| F1.5 | Sem reload, detecção instantânea           | P0       | Client-side rendering                      |
 
 **Critérios de Aceitação:**
 
@@ -257,13 +259,13 @@ Como usuário, quero uma celebração visual quando for sexta para me sentir rec
 
 **Functional Requirements:**
 
-| ID | Requirement | Priority | Notes |
-|----|-------------|----------|-------|
-| F2.1 | Animação de confetes | P0 | CSS ou lib leve (canvas-confetti) |
-| F2.2 | Headline "É SEXTA!" grande e dramática | P0 | Typography hero |
-| F2.3 | Frase de sobrevivência aleatória | P0 | Min 5 frases, escolha random |
-| F2.4 | Botão de compartilhamento | P0 | Twitter, WhatsApp, Copy Link |
-| F2.5 | Mensagem de encorajamento | P1 | "Você sobreviveu à semana!" |
+| ID   | Requirement                            | Priority | Notes                             |
+| ---- | -------------------------------------- | -------- | --------------------------------- |
+| F2.1 | Animação de confetes                   | P0       | CSS ou lib leve (canvas-confetti) |
+| F2.2 | Headline "É SEXTA!" grande e dramática | P0       | Typography hero                   |
+| F2.3 | Frase de sobrevivência aleatória       | P0       | Min 5 frases, escolha random      |
+| F2.4 | Botão de compartilhamento              | P0       | Twitter, WhatsApp, Copy Link      |
+| F2.5 | Mensagem de encorajamento              | P1       | "Você sobreviveu à semana!"       |
 
 **Critérios de Aceitação:**
 
@@ -301,13 +303,13 @@ Como usuário, quero ver quantos dias faltam para sexta com frases dramáticas p
 
 **Functional Requirements:**
 
-| ID | Requirement | Priority | Notes |
-|----|-------------|----------|-------|
-| F3.1 | Headline "NÃO É SEXTA" clara | P0 | Typography |
-| F3.2 | Countdown até próxima sexta | P0 | Dias, horas, minutos |
-| F3.3 | Frase de desespero aleatória | P0 | Varia por nível escolhido |
-| F3.4 | Seletor de nível de desespero | P0 | Suave, Médio, Existencial |
-| F3.5 | Salvar escolha no localStorage | P0 | Persiste entre visitas |
+| ID   | Requirement                    | Priority | Notes                     |
+| ---- | ------------------------------ | -------- | ------------------------- |
+| F3.1 | Headline "NÃO É SEXTA" clara   | P0       | Typography                |
+| F3.2 | Countdown até próxima sexta    | P0       | Dias, horas, minutos      |
+| F3.3 | Frase de desespero aleatória   | P0       | Varia por nível escolhido |
+| F3.4 | Seletor de nível de desespero  | P0       | Suave, Médio, Existencial |
+| F3.5 | Salvar escolha no localStorage | P0       | Persiste entre visitas    |
 
 **Critérios de Aceitação:**
 
@@ -378,13 +380,13 @@ Como usuário, quero escolher o tom de humor para que as frases combinem com meu
 
 **Functional Requirements:**
 
-| ID | Requirement | Priority | Notes |
-|----|-------------|----------|-------|
-| F4.1 | 3 opções: Suave, Médio, Existencial | P0 | Radio buttons ou pills |
-| F4.2 | Salvar no localStorage | P0 | Chave: `desperationLevel` |
-| F4.3 | Carregar automaticamente na próxima visita | P0 | Default: Médio |
-| F4.4 | Atualizar frase imediatamente ao mudar | P0 | Sem reload de página |
-| F4.5 | Visual claro de qual está selecionado | P0 | Estado ativo |
+| ID   | Requirement                                | Priority | Notes                     |
+| ---- | ------------------------------------------ | -------- | ------------------------- |
+| F4.1 | 3 opções: Suave, Médio, Existencial        | P0       | Radio buttons ou pills    |
+| F4.2 | Salvar no localStorage                     | P0       | Chave: `desperationLevel` |
+| F4.3 | Carregar automaticamente na próxima visita | P0       | Default: Médio            |
+| F4.4 | Atualizar frase imediatamente ao mudar     | P0       | Sem reload de página      |
+| F4.5 | Visual claro de qual está selecionado      | P0       | Estado ativo              |
 
 **Critérios de Aceitação:**
 
@@ -414,13 +416,13 @@ Como usuário, quero compartilhar facilmente com amigos para espalhar o site.
 
 **Functional Requirements:**
 
-| ID | Requirement | Priority | Notes |
-|----|-------------|----------|-------|
-| F5.1 | Botão "Copiar Link" | P0 | Copia URL para clipboard |
-| F5.2 | Botão "Compartilhar no Twitter" | P0 | Abre popup com texto pré-preenchido |
-| F5.3 | Botão "Compartilhar no WhatsApp" | P0 | Link direto (mobile) ou Web WhatsApp |
-| F5.4 | Feedback visual ao copiar | P0 | Toast "Link copiado!" |
-| F5.5 | Tracking de compartilhamentos | P1 | GA4 event |
+| ID   | Requirement                      | Priority | Notes                                |
+| ---- | -------------------------------- | -------- | ------------------------------------ |
+| F5.1 | Botão "Copiar Link"              | P0       | Copia URL para clipboard             |
+| F5.2 | Botão "Compartilhar no Twitter"  | P0       | Abre popup com texto pré-preenchido  |
+| F5.3 | Botão "Compartilhar no WhatsApp" | P0       | Link direto (mobile) ou Web WhatsApp |
+| F5.4 | Feedback visual ao copiar        | P0       | Toast "Link copiado!"                |
+| F5.5 | Tracking de compartilhamentos    | P1       | GA4 event                            |
 
 **Critérios de Aceitação:**
 
@@ -456,13 +458,13 @@ Como usuário, quero que o link compartilhado tenha preview atrativo para aument
 
 **Functional Requirements:**
 
-| ID | Requirement | Priority | Notes |
-|----|-------------|----------|-------|
-| F6.1 | OG image 1200x630px | P0 | Design simples mas impactante |
-| F6.2 | OG title dinâmico | P1 | Muda conforme dia da semana |
-| F6.3 | OG description atrativa | P0 | "Descubra se é sexta com drama" |
-| F6.4 | Twitter Card configurado | P0 | Large image summary |
-| F6.5 | Favicon configurado | P0 | 🎉 ou logo simples |
+| ID   | Requirement              | Priority | Notes                           |
+| ---- | ------------------------ | -------- | ------------------------------- |
+| F6.1 | OG image 1200x630px      | P0       | Design simples mas impactante   |
+| F6.2 | OG title dinâmico        | P1       | Muda conforme dia da semana     |
+| F6.3 | OG description atrativa  | P0       | "Descubra se é sexta com drama" |
+| F6.4 | Twitter Card configurado | P0       | Large image summary             |
+| F6.5 | Favicon configurado      | P0       | 🎉 ou logo simples              |
 
 **Critérios de Aceitação:**
 
@@ -483,36 +485,36 @@ Como usuário, quero que o link compartilhado tenha preview atrativo para aument
 
 ### Frontend
 
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| Framework | Astro v5.17 | SSG, zero-JS default, islands architecture, SEO-friendly |
-| Language | TypeScript | Type safety, refatoração segura |
-| Styling | Tailwind CSS v4 | Utility-first, CSS-first config via @theme, sem CSS customizado |
-| Interactive Islands | React (via @astrojs/react) | Islands para countdown, seletor, confetes |
-| Animations | Framer Motion + canvas-confetti | Confetes, transições suaves |
-| State | React Hooks | Estado local apenas nas islands, sem Zustand/Redux |
+| Layer               | Technology                      | Why                                                             |
+| ------------------- | ------------------------------- | --------------------------------------------------------------- |
+| Framework           | Astro v5.17                     | SSG, zero-JS default, islands architecture, SEO-friendly        |
+| Language            | TypeScript                      | Type safety, refatoração segura                                 |
+| Styling             | Tailwind CSS v4                 | Utility-first, CSS-first config via @theme, sem CSS customizado |
+| Interactive Islands | React (via @astrojs/react)      | Islands para countdown, seletor, confetes                       |
+| Animations          | Framer Motion + canvas-confetti | Confetes, transições suaves                                     |
+| State               | React Hooks                     | Estado local apenas nas islands, sem Zustand/Redux              |
 
 ### Backend & Database
 
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| Hosting | Firebase Hosting | Deploy via CLI, CDN global, SSL automático |
-| Database | NENHUM | Tudo client-side, zero backend |
-| Storage | localStorage | Salvar nível de desespero |
+| Layer    | Technology       | Why                                        |
+| -------- | ---------------- | ------------------------------------------ |
+| Hosting  | Firebase Hosting | Deploy via CLI, CDN global, SSL automático |
+| Database | NENHUM           | Tudo client-side, zero backend             |
+| Storage  | localStorage     | Salvar nível de desespero                  |
 
 ### External Services
 
-| Service | Purpose | Why |
-|---------|---------|-----|
-| Google Analytics | Tracking de visitas | Métricas de sucesso |
-| Canvas Confetti | Animação de confetes | Lib leve e performática |
+| Service          | Purpose              | Why                     |
+| ---------------- | -------------------- | ----------------------- |
+| Google Analytics | Tracking de visitas  | Métricas de sucesso     |
+| Canvas Confetti  | Animação de confetes | Lib leve e performática |
 
 ### DevOps & Monitoring
 
-| Tool | Purpose |
-|------|---------|
-| GitHub | Version control |
-| Firebase Hosting | Deployment (CLI) |
+| Tool             | Purpose                         |
+| ---------------- | ------------------------------- |
+| GitHub           | Version control                 |
+| Firebase Hosting | Deployment (CLI)                |
 | Google Analytics | Usage metrics + Core Web Vitals |
 
 ### Architecture
@@ -623,13 +625,13 @@ Como usuário, quero que o link compartilhado tenha preview atrativo para aument
 
 ### Performance
 
-| Requirement | Target | How to Measure |
-|-------------|--------|----------------|
-| First Contentful Paint | < 1s | Lighthouse |
-| Largest Contentful Paint | < 1.5s | Lighthouse |
-| Time to Interactive | < 2s | Lighthouse |
-| Total Bundle Size | < 200KB | Webpack Bundle Analyzer |
-| Lighthouse Score | > 95 | Lighthouse CI |
+| Requirement              | Target  | How to Measure          |
+| ------------------------ | ------- | ----------------------- |
+| First Contentful Paint   | < 1s    | Lighthouse              |
+| Largest Contentful Paint | < 1.5s  | Lighthouse              |
+| Time to Interactive      | < 2s    | Lighthouse              |
+| Total Bundle Size        | < 200KB | Webpack Bundle Analyzer |
+| Lighthouse Score         | > 95    | Lighthouse CI           |
 
 ### Security
 
@@ -710,7 +712,7 @@ import confetti from 'canvas-confetti';
 confetti({
   particleCount: 100,
   spread: 70,
-  origin: { y: 0.6 }
+  origin: { y: 0.6 },
 });
 ```
 
@@ -809,7 +811,9 @@ try {
 **Code:**
 
 ```tsx
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)',
+).matches;
 
 if (!prefersReducedMotion) {
   confetti();
@@ -829,22 +833,22 @@ if (!prefersReducedMotion) {
 
 ### Feature-Specific Metrics
 
-| Feature | Métrica | Target (3m) | Ferramenta |
-|---------|---------|-------------|-----------|
-| Detecção de dia | Tempo de carregamento | < 2s | GA4 / Lighthouse |
-| Frases de desespero | Taxa de mudança de nível | > 20% | GA4 custom event |
-| Compartilhamento | Taxa de share | > 15% | GA4 event tracking |
-| Retorno semanal | Cohort retention D7 | > 30% | GA4 cohort analysis |
+| Feature             | Métrica                  | Target (3m) | Ferramenta          |
+| ------------------- | ------------------------ | ----------- | ------------------- |
+| Detecção de dia     | Tempo de carregamento    | < 2s        | GA4 / Lighthouse    |
+| Frases de desespero | Taxa de mudança de nível | > 20%       | GA4 custom event    |
+| Compartilhamento    | Taxa de share            | > 15%       | GA4 event tracking  |
+| Retorno semanal     | Cohort retention D7      | > 30%       | GA4 cohort analysis |
 
 ### Business Metrics
 
-| Métrica | Baseline | Target (3m) | Como Medir |
-|---------|----------|-------------|------------|
-| Visitas totais | 0 | 50.000 | GA4 |
-| Tempo médio na página | 0s | > 20s | GA4 |
-| Bounce rate | 100% | < 60% | GA4 |
-| Referrers (social) | 0 | > 40% | GA4 acquisition |
-| Mobile vs Desktop | N/A | 60/40 | GA4 device category |
+| Métrica               | Baseline | Target (3m) | Como Medir          |
+| --------------------- | -------- | ----------- | ------------------- |
+| Visitas totais        | 0        | 50.000      | GA4                 |
+| Tempo médio na página | 0s       | > 20s       | GA4                 |
+| Bounce rate           | 100%     | < 60%       | GA4                 |
+| Referrers (social)    | 0        | > 40%       | GA4 acquisition     |
+| Mobile vs Desktop     | N/A      | 60/40       | GA4 device category |
 
 ---
 
@@ -861,11 +865,11 @@ if (!prefersReducedMotion) {
 
 ### Competitor Analysis
 
-| Competitor | Pricing | Pros | Cons | Our Advantage |
-|-----------|---------|------|------|---------------|
-| isitfriday.com | Free | Simples, direto | Inglês, sem personalidade | Português BR, personalização |
-| isitchristmas.com | Free | Viral, simples | Só funciona no Natal | Funciona toda semana |
-| whatdayisit.com | Free | Funcional | Chato, sem humor | Dramático e engraçado |
+| Competitor        | Pricing | Pros            | Cons                      | Our Advantage                |
+| ----------------- | ------- | --------------- | ------------------------- | ---------------------------- |
+| isitfriday.com    | Free    | Simples, direto | Inglês, sem personalidade | Português BR, personalização |
+| isitchristmas.com | Free    | Viral, simples  | Só funciona no Natal      | Funciona toda semana         |
+| whatdayisit.com   | Free    | Funcional       | Chato, sem humor          | Dramático e engraçado        |
 
 ### Design References
 

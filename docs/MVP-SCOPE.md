@@ -30,16 +30,16 @@
 
 > Features absolutamente essenciais. Se faltar, o MVP não funciona.
 
-| Feature | Descrição | Critério de Done |
-|---------|-----------|------------------|
-| Detecção do dia da semana | Sistema client-side que detecta se é sexta (timezone BR) | Funciona corretamente 7 dias por semana, timezone Brasília |
-| Tela "É SEXTA!" | Celebração visual com confetes e animação | Confetes aparecem, frase aleatória, visualmente impactante |
-| Tela "NÃO É SEXTA" | Countdown até sexta + frase de desespero | Countdown atualiza em tempo real, frase aleatória por nível |
-| Seletor de nível de desespero | 3 opções (Suave, Médio, Existencial) | Muda frases instantaneamente, salva no localStorage |
-| Banco de frases | Mínimo 10 frases por nível (30 total) | Frases não se repetem seguidas, humor brasileiro |
-| Botão de compartilhamento | Twitter, WhatsApp, Copiar Link | Funciona em desktop e mobile, feedback visual |
-| Meta tags OG | OG image + title + description para preview | Preview bonito no Twitter, WhatsApp, Discord, Slack |
-| Mobile-responsive | Layout funciona em mobile e desktop | Testado em 3+ dispositivos, touch-friendly |
+| Feature                       | Descrição                                                | Critério de Done                                            |
+| ----------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
+| Detecção do dia da semana     | Sistema client-side que detecta se é sexta (timezone BR) | Funciona corretamente 7 dias por semana, timezone Brasília  |
+| Tela "É SEXTA!"               | Celebração visual com confetes e animação                | Confetes aparecem, frase aleatória, visualmente impactante  |
+| Tela "NÃO É SEXTA"            | Countdown até sexta + frase de desespero                 | Countdown atualiza em tempo real, frase aleatória por nível |
+| Seletor de nível de desespero | 3 opções (Suave, Médio, Existencial)                     | Muda frases instantaneamente, salva no localStorage         |
+| Banco de frases               | Mínimo 10 frases por nível (30 total)                    | Frases não se repetem seguidas, humor brasileiro            |
+| Botão de compartilhamento     | Twitter, WhatsApp, Copiar Link                           | Funciona em desktop e mobile, feedback visual               |
+| Meta tags OG                  | OG image + title + description para preview              | Preview bonito no Twitter, WhatsApp, Discord, Slack         |
+| Mobile-responsive             | Layout funciona em mobile e desktop                      | Testado em 3+ dispositivos, touch-friendly                  |
 
 **Total de features P0:** 8 features
 **Estimativa de tempo:** 3-5 dias
@@ -50,14 +50,14 @@
 
 > Features valiosas mas não bloqueiam o lançamento.
 
-| Feature | Descrição | Por que não é P0 |
-|---------|-----------|------------------|
-| Easter eggs (fim de semana) | Mensagem diferente sábado/domingo | Nice to have, não afeta uso principal |
-| 30+ frases por nível | Expandir banco de frases | 10 frases já são suficientes para MVP |
-| Histórico de sextas sobrevividas | Contador de quantas sextas o usuário voltou | Gamificação é interessante mas não essencial |
-| Animações mais elaboradas | Confetes com física realista, transições suaves | Versão básica já cumpre o papel |
-| Modo escuro/claro | Toggle de tema | Pode ser definido um padrão (dark) |
-| Sons opcionais | Som de celebração (muted por padrão) | Pode distrair, polêmico |
+| Feature                          | Descrição                                       | Por que não é P0                             |
+| -------------------------------- | ----------------------------------------------- | -------------------------------------------- |
+| Easter eggs (fim de semana)      | Mensagem diferente sábado/domingo               | Nice to have, não afeta uso principal        |
+| 30+ frases por nível             | Expandir banco de frases                        | 10 frases já são suficientes para MVP        |
+| Histórico de sextas sobrevividas | Contador de quantas sextas o usuário voltou     | Gamificação é interessante mas não essencial |
+| Animações mais elaboradas        | Confetes com física realista, transições suaves | Versão básica já cumpre o papel              |
+| Modo escuro/claro                | Toggle de tema                                  | Pode ser definido um padrão (dark)           |
+| Sons opcionais                   | Som de celebração (muted por padrão)            | Pode distrair, polêmico                      |
 
 **Quando adicionar:** Após 1.000 visitas únicas e feedback positivo dos primeiros usuários.
 
@@ -67,14 +67,14 @@
 
 > Features que agregariam valor mas não são prioridade.
 
-| Feature | Descrição | Quando considerar |
-|---------|-----------|-------------------|
-| Web Share API nativa | Usar API nativa de compartilhamento mobile | Se > 70% do tráfego for mobile |
-| PWA offline | Funcionar offline após primeiro acesso | Se houver demanda clara |
-| Wallpapers downloadáveis | Imagens de fundo temáticas | Se houver engajamento alto |
-| Integração Slack/Discord bot | Bot que avisa quando é sexta | Feature complexa, avaliar após 10k users |
-| Multi-idioma | Inglês, espanhol | Só se houver tração internacional |
-| Analytics dashboard público | Mostrar estatísticas de uso | Transparência é legal mas não prioritário |
+| Feature                      | Descrição                                  | Quando considerar                         |
+| ---------------------------- | ------------------------------------------ | ----------------------------------------- |
+| Web Share API nativa         | Usar API nativa de compartilhamento mobile | Se > 70% do tráfego for mobile            |
+| PWA offline                  | Funcionar offline após primeiro acesso     | Se houver demanda clara                   |
+| Wallpapers downloadáveis     | Imagens de fundo temáticas                 | Se houver engajamento alto                |
+| Integração Slack/Discord bot | Bot que avisa quando é sexta               | Feature complexa, avaliar após 10k users  |
+| Multi-idioma                 | Inglês, espanhol                           | Só se houver tração internacional         |
+| Analytics dashboard público  | Mostrar estatísticas de uso                | Transparência é legal mas não prioritário |
 
 ---
 
@@ -84,16 +84,16 @@
 
 > Features que definitivamente não entram agora.
 
-| Feature | Por que não entra | Quando reconsiderar |
-|---------|-------------------|---------------------|
-| Detecção de feriados | Complexidade alta (feriados regionais, móveis, estaduais) + escopo adicional | Após validar tração com "só sextas", se houver demanda clara (surveys) |
-| Sistema de usuários/login | Desnecessário - nenhum dado precisa estar no servidor | Nunca, a menos que haja feature que exija (social, rankings) |
-| Backend/Database | Tudo funciona client-side, zero necessidade | Nunca, a menos que scale exija (improvável) |
-| Monetização (ads, premium) | Distrai do core, prejudica viralização | Após 50k visitas/mês sustentáveis, se fizer sentido |
-| Comentários/comunidade | Escopo totalmente diferente, manutenção alta | Possível v2.0 se virar plataforma social |
-| Customização de frases | Permite spam/abuso, moderação necessária | Nunca (mantém curadoria) |
-| Rankings/leaderboards | Gamificação complexa, requer backend | Possível v2.0 se validar "contador de sextas" |
-| App nativo iOS/Android | PWA é suficiente, desenvolvimento 10x mais caro | Só se 80%+ mobile E demanda clara por app |
+| Feature                    | Por que não entra                                                            | Quando reconsiderar                                                    |
+| -------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Detecção de feriados       | Complexidade alta (feriados regionais, móveis, estaduais) + escopo adicional | Após validar tração com "só sextas", se houver demanda clara (surveys) |
+| Sistema de usuários/login  | Desnecessário - nenhum dado precisa estar no servidor                        | Nunca, a menos que haja feature que exija (social, rankings)           |
+| Backend/Database           | Tudo funciona client-side, zero necessidade                                  | Nunca, a menos que scale exija (improvável)                            |
+| Monetização (ads, premium) | Distrai do core, prejudica viralização                                       | Após 50k visitas/mês sustentáveis, se fizer sentido                    |
+| Comentários/comunidade     | Escopo totalmente diferente, manutenção alta                                 | Possível v2.0 se virar plataforma social                               |
+| Customização de frases     | Permite spam/abuso, moderação necessária                                     | Nunca (mantém curadoria)                                               |
+| Rankings/leaderboards      | Gamificação complexa, requer backend                                         | Possível v2.0 se validar "contador de sextas"                          |
+| App nativo iOS/Android     | PWA é suficiente, desenvolvimento 10x mais caro                              | Só se 80%+ mobile E demanda clara por app                              |
 
 ---
 
@@ -139,7 +139,7 @@
 
 **Escolha:**
 
-- [X] Sem autenticação (site público)
+- [x] Sem autenticação (site público)
 
 **Justificativa:** Nenhum dado pessoal precisa ser salvo. localStorage resolve persistência de preferências.
 
@@ -155,7 +155,7 @@
 
 **Escolha:**
 
-- [X] Free only (sem monetização no MVP)
+- [x] Free only (sem monetização no MVP)
 
 **Justificativa:** Foco total em viralização orgânica. Ads ou premium prejudicam experiência e compartilhamento.
 
@@ -172,10 +172,10 @@
 
 **Escolha:**
 
-- [X] Dark mode padrão (sem toggle no MVP)
-- [X] Mobile-first (mas funciona bem em desktop)
-- [X] Zero onboarding (auto-explicativo)
-- [X] Animações sutis (confetes apenas)
+- [x] Dark mode padrão (sem toggle no MVP)
+- [x] Mobile-first (mas funciona bem em desktop)
+- [x] Zero onboarding (auto-explicativo)
+- [x] Animações sutis (confetes apenas)
 
 **Não fazer:**
 
@@ -191,10 +191,10 @@
 
 **Escolha:**
 
-- [X] 100% client-side (zero backend)
-- [X] Static site (Astro SSG)
-- [X] localStorage para persistência
-- [X] Detecção de dia via JavaScript nativo
+- [x] 100% client-side (zero backend)
+- [x] Static site (Astro SSG)
+- [x] localStorage para persistência
+- [x] Detecção de dia via JavaScript nativo
 
 **Não fazer:**
 
@@ -230,12 +230,12 @@
 
 > Personas válidas mas não são prioridade agora.
 
-| Persona | Por que não agora | Quando considerar |
-|---------|-------------------|-------------------|
-| Estudantes (segunda a sexta) | Cultura diferente (não "trabalho") | v2.0 se houver demanda |
-| Aposentados | Não se identificam com "trabalho" | Nunca (fora do escopo) |
-| Desempregados | Sensível, pode ser ofensivo | Nunca (fora do escopo) |
-| Trabalhadores internacionais | Sem contexto cultural BR | v2.0 multi-idioma (se validar BR) |
+| Persona                      | Por que não agora                  | Quando considerar                 |
+| ---------------------------- | ---------------------------------- | --------------------------------- |
+| Estudantes (segunda a sexta) | Cultura diferente (não "trabalho") | v2.0 se houver demanda            |
+| Aposentados                  | Não se identificam com "trabalho"  | Nunca (fora do escopo)            |
+| Desempregados                | Sensível, pode ser ofensivo        | Nunca (fora do escopo)            |
+| Trabalhadores internacionais | Sem contexto cultural BR           | v2.0 multi-idioma (se validar BR) |
 
 ---
 
@@ -296,25 +296,25 @@
 
 ### Escolhas Definitivas
 
-| Camada | Tecnologia | Justificativa |
-|--------|-----------|---------------|
-| Framework | Astro v5.17 | SSG, zero-JS default, islands architecture, deploy fácil |
-| Language | TypeScript | Type safety, refatoração segura |
-| Styling | Tailwind CSS v4 | CSS-first config, velocidade, sem CSS customizado |
-| Interactive Islands | React (via @astrojs/react) | Islands para partes interativas (countdown, seletor) |
-| Animations | Framer Motion + canvas-confetti | Suave, performático |
-| State | React Hooks + localStorage | Simples, sem Zustand/Redux |
-| Hosting | Firebase Hosting | Deploy via CLI, CDN global |
-| Analytics | Google Analytics 4 | Métricas de sucesso |
+| Camada              | Tecnologia                      | Justificativa                                            |
+| ------------------- | ------------------------------- | -------------------------------------------------------- |
+| Framework           | Astro v5.17                     | SSG, zero-JS default, islands architecture, deploy fácil |
+| Language            | TypeScript                      | Type safety, refatoração segura                          |
+| Styling             | Tailwind CSS v4                 | CSS-first config, velocidade, sem CSS customizado        |
+| Interactive Islands | React (via @astrojs/react)      | Islands para partes interativas (countdown, seletor)     |
+| Animations          | Framer Motion + canvas-confetti | Suave, performático                                      |
+| State               | React Hooks + localStorage      | Simples, sem Zustand/Redux                               |
+| Hosting             | Firebase Hosting                | Deploy via CLI, CDN global                               |
+| Analytics           | Google Analytics 4              | Métricas de sucesso                                      |
 
 **Alternativas consideradas:**
 
-| O que | Alternativa | Por que não escolhemos |
-|-------|-------------|------------------------|
-| Framework | Next.js v16 | Astro oferece zero-JS default e melhor performance estática |
-| Styling | CSS Modules | Tailwind é mais rápido |
-| Hosting | Netlify/Vercel | Firebase Hosting tem CDN global e integração com ecossistema Google |
-| Analytics | Mixpanel | GA4 são mais simples |
+| O que     | Alternativa    | Por que não escolhemos                                              |
+| --------- | -------------- | ------------------------------------------------------------------- |
+| Framework | Next.js v16    | Astro oferece zero-JS default e melhor performance estática         |
+| Styling   | CSS Modules    | Tailwind é mais rápido                                              |
+| Hosting   | Netlify/Vercel | Firebase Hosting tem CDN global e integração com ecossistema Google |
+| Analytics | Mixpanel       | GA4 são mais simples                                                |
 
 ---
 
@@ -348,16 +348,16 @@
 
 ### Breakdown por Fase
 
-| Fase | Duração | Entregáveis |
-|------|---------|-------------|
-| **Setup** | 2 horas | Astro + Tailwind v4 + deploy Firebase |
-| **Core Logic** | 4 horas | Detecção de dia + countdown + frases |
-| **UI "É SEXTA"** | 3 horas | Design + confetes + animação |
-| **UI "NÃO É SEXTA"** | 3 horas | Design + countdown + seletor |
-| **Compartilhamento** | 2 horas | Botões + OG tags |
-| **Banco de frases** | 2 horas | 30 frases (10 por nível) |
-| **Polish & Testing** | 4 horas | Mobile test, performance, bugs |
-| **Deploy produção** | 1 hora | Domain, DNS, SSL |
+| Fase                 | Duração | Entregáveis                           |
+| -------------------- | ------- | ------------------------------------- |
+| **Setup**            | 2 horas | Astro + Tailwind v4 + deploy Firebase |
+| **Core Logic**       | 4 horas | Detecção de dia + countdown + frases  |
+| **UI "É SEXTA"**     | 3 horas | Design + confetes + animação          |
+| **UI "NÃO É SEXTA"** | 3 horas | Design + countdown + seletor          |
+| **Compartilhamento** | 2 horas | Botões + OG tags                      |
+| **Banco de frases**  | 2 horas | 30 frases (10 por nível)              |
+| **Polish & Testing** | 4 horas | Mobile test, performance, bugs        |
+| **Deploy produção**  | 1 hora  | Domain, DNS, SSL                      |
 
 **Total:** **20-24 horas de desenvolvimento (3-5 dias)**
 
@@ -415,13 +415,13 @@ O MVP está pronto quando **TODAS** as condições forem verdadeiras:
 
 ## 🚨 Riscos e Mitigações
 
-| Risco | Probabilidade | Impacto | Mitigação |
-|-------|---------------|---------|-----------|
-| Scope creep (adicionar features) | 🔴 Alta | 🔴 Alto | Revisar este doc antes de cada feature, dizer NÃO |
-| Frases ficarem chatas/repetitivas | 🟡 Média | 🟡 Médio | 30+ frases, rotação aleatória, feedback de testers |
-| Performance ruim em mobile | 🟢 Baixa | 🟡 Médio | Testar em 3+ dispositivos antes do launch |
-| Não viralizar organicamente | 🔴 Alta | 🔴 Alto | Facilitar compartilhamento, OG image impactante, lançar sexta |
-| Concorrentes copiarem rápido | 🟡 Média | 🟢 Baixo | Lançar rápido (5 dias), ser o primeiro/original |
+| Risco                             | Probabilidade | Impacto  | Mitigação                                                     |
+| --------------------------------- | ------------- | -------- | ------------------------------------------------------------- |
+| Scope creep (adicionar features)  | 🔴 Alta       | 🔴 Alto  | Revisar este doc antes de cada feature, dizer NÃO             |
+| Frases ficarem chatas/repetitivas | 🟡 Média      | 🟡 Médio | 30+ frases, rotação aleatória, feedback de testers            |
+| Performance ruim em mobile        | 🟢 Baixa      | 🟡 Médio | Testar em 3+ dispositivos antes do launch                     |
+| Não viralizar organicamente       | 🔴 Alta       | 🔴 Alto  | Facilitar compartilhamento, OG image impactante, lançar sexta |
+| Concorrentes copiarem rápido      | 🟡 Média      | 🟢 Baixo | Lançar rápido (5 dias), ser o primeiro/original               |
 
 **Plano de Contingência:**
 
@@ -437,12 +437,12 @@ O MVP está pronto quando **TODAS** as condições forem verdadeiras:
 
 > O que estamos testando com o MVP
 
-| # | Hipótese | Como Validar | Sucesso = |
-|---|----------|--------------|-----------|
-| 1 | Trabalhadores BR se identificam com humor sobre sexta | Tempo na página + compartilhamento | Tempo > 15s, share rate > 10% |
-| 2 | Personalização (níveis de desespero) aumenta engajamento | Event tracking (mudança de nível) | 50%+ mudam de nível |
-| 3 | Compartilhamento social será driver principal de tráfego | Referrer analysis | 60%+ tráfego vem de social/compartilhamento |
-| 4 | Retorno semanal (sexta) cria hábito | Cohort retention | 30%+ voltam D7 |
+| #   | Hipótese                                                 | Como Validar                       | Sucesso =                                   |
+| --- | -------------------------------------------------------- | ---------------------------------- | ------------------------------------------- |
+| 1   | Trabalhadores BR se identificam com humor sobre sexta    | Tempo na página + compartilhamento | Tempo > 15s, share rate > 10%               |
+| 2   | Personalização (níveis de desespero) aumenta engajamento | Event tracking (mudança de nível)  | 50%+ mudam de nível                         |
+| 3   | Compartilhamento social será driver principal de tráfego | Referrer analysis                  | 60%+ tráfego vem de social/compartilhamento |
+| 4   | Retorno semanal (sexta) cria hábito                      | Cohort retention                   | 30%+ voltam D7                              |
 
 **Quando pivotar:**
 
@@ -517,16 +517,16 @@ Quando em dúvida se algo entra no MVP, pergunte:
 
 **Exemplos:**
 
-| Feature | Hipótese principal | Necessária? | Decisão |
-|---------|-------------------|-------------|---------|
-| Detecção de dia | Validar se é útil/engraçado | SIM | ✅ P0 |
-| Frases de desespero | Validar personalidade/humor | SIM | ✅ P0 |
-| 3 níveis | Validar personalização | SIM | ✅ P0 |
-| Compartilhamento | Validar viralização | SIM | ✅ P0 |
-| Easter eggs | Validar engagement extra | NÃO | ❌ P1 |
-| Modo escuro | Validar preferência visual | NÃO | ❌ P1 |
-| Feriados | Validar escopo adicional | NÃO | ❌ P2 |
-| Backend/DB | Validar... nada | NÃO | ❌ Never |
+| Feature             | Hipótese principal          | Necessária? | Decisão  |
+| ------------------- | --------------------------- | ----------- | -------- |
+| Detecção de dia     | Validar se é útil/engraçado | SIM         | ✅ P0    |
+| Frases de desespero | Validar personalidade/humor | SIM         | ✅ P0    |
+| 3 níveis            | Validar personalização      | SIM         | ✅ P0    |
+| Compartilhamento    | Validar viralização         | SIM         | ✅ P0    |
+| Easter eggs         | Validar engagement extra    | NÃO         | ❌ P1    |
+| Modo escuro         | Validar preferência visual  | NÃO         | ❌ P1    |
+| Feriados            | Validar escopo adicional    | NÃO         | ❌ P2    |
+| Backend/DB          | Validar... nada             | NÃO         | ❌ Never |
 
 ---
 
@@ -538,7 +538,7 @@ Quando em dúvida se algo entra no MVP, pergunte:
 
 ## 🎯 Lembrete Final
 
-**MVP = Minimum *Viable* Product**
+**MVP = Minimum _Viable_ Product**
 
 - **Minimum:** O mínimo para funcionar (não o ideal)
 - **Viable:** Viável para validar viralização (não para competir com tudo)

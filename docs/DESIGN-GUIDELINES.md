@@ -22,8 +22,8 @@
 
 **Escolha:**
 
-- [X] Clean & Minimal (isitfriday.com, isitchristmas.com)
-- [X] Dark & Dramatic (Raycast vibes)
+- [x] Clean & Minimal (isitfriday.com, isitchristmas.com)
+- [x] Dark & Dramatic (Raycast vibes)
 - [ ] Colorful & Playful
 - [ ] Gradient-heavy
 
@@ -136,7 +136,12 @@
 **Primary (UI, Headlines):**
 
 ```css
-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+font-family:
+  'Inter',
+  -apple-system,
+  BlinkMacSystemFont,
+  'Segoe UI',
+  sans-serif;
 ```
 
 **Countdown (Monospace):**
@@ -148,9 +153,12 @@ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 **Google Fonts Import:**
 
 ```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+  rel="stylesheet"
+/>
 ```
 
 ### Font Sizes & Weights
@@ -159,19 +167,19 @@ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 
 ```css
 /* Desktop */
-font-size: 96px;       /* 6rem */
-font-weight: 800;      /* Extra bold */
+font-size: 96px; /* 6rem */
+font-weight: 800; /* Extra bold */
 line-height: 1;
 letter-spacing: -0.03em;
 
 /* Tablet */
 @media (max-width: 768px) {
-  font-size: 64px;     /* 4rem */
+  font-size: 64px; /* 4rem */
 }
 
 /* Mobile */
 @media (max-width: 640px) {
-  font-size: 48px;     /* 3rem */
+  font-size: 48px; /* 3rem */
 }
 ```
 
@@ -183,14 +191,14 @@ letter-spacing: -0.03em;
 
 ```css
 /* Desktop */
-font-size: 48px;       /* 3rem */
-font-weight: 700;      /* Bold */
+font-size: 48px; /* 3rem */
+font-weight: 700; /* Bold */
 line-height: 1.2;
 font-family: 'JetBrains Mono', monospace;
 
 /* Mobile */
 @media (max-width: 640px) {
-  font-size: 32px;     /* 2rem */
+  font-size: 32px; /* 2rem */
 }
 ```
 
@@ -202,14 +210,14 @@ font-family: 'JetBrains Mono', monospace;
 
 ```css
 /* Desktop */
-font-size: 24px;       /* 1.5rem */
-font-weight: 400;      /* Regular */
+font-size: 24px; /* 1.5rem */
+font-weight: 400; /* Regular */
 line-height: 1.5;
 opacity: 0.9;
 
 /* Mobile */
 @media (max-width: 640px) {
-  font-size: 18px;     /* 1.125rem */
+  font-size: 18px; /* 1.125rem */
 }
 ```
 
@@ -220,8 +228,8 @@ opacity: 0.9;
 **Botões:**
 
 ```css
-font-size: 16px;       /* 1rem */
-font-weight: 600;      /* Semibold */
+font-size: 16px; /* 1rem */
+font-weight: 600; /* Semibold */
 line-height: 1;
 ```
 
@@ -232,8 +240,8 @@ line-height: 1;
 **Seletor de Nível:**
 
 ```css
-font-size: 16px;       /* 1rem */
-font-weight: 500;      /* Medium */
+font-size: 16px; /* 1rem */
+font-weight: 500; /* Medium */
 ```
 
 **Tailwind:** `text-base font-medium`
@@ -250,33 +258,33 @@ Base: **4px** (Tailwind default)
 
 ```css
 /* Entre headline e frase */
-margin-bottom: 32px;   /* mb-8 */
+margin-bottom: 32px; /* mb-8 */
 
 /* Entre frase e botões */
-margin-bottom: 48px;   /* mb-12 */
+margin-bottom: 48px; /* mb-12 */
 
 /* Entre botões e seletor */
-margin-bottom: 32px;   /* mb-8 */
+margin-bottom: 32px; /* mb-8 */
 ```
 
 **Horizontal Spacing (Inline):**
 
 ```css
 /* Entre botões de share */
-gap: 12px;             /* gap-3 */
+gap: 12px; /* gap-3 */
 
 /* Entre pills de nível */
-gap: 8px;              /* gap-2 */
+gap: 8px; /* gap-2 */
 ```
 
 **Padding Interno:**
 
 ```css
 /* Botões */
-padding: 12px 24px;    /* py-3 px-6 */
+padding: 12px 24px; /* py-3 px-6 */
 
 /* Pills de nível */
-padding: 10px 20px;    /* py-2.5 px-5 */
+padding: 10px 20px; /* py-2.5 px-5 */
 ```
 
 ---
@@ -285,13 +293,13 @@ padding: 10px 20px;    /* py-2.5 px-5 */
 
 ```css
 /* Botões de share */
-border-radius: 8px;    /* rounded-lg */
+border-radius: 8px; /* rounded-lg */
 
 /* Pills de nível */
 border-radius: 9999px; /* rounded-full */
 
 /* Hover states (optional) */
-border-radius: 12px;   /* rounded-xl */
+border-radius: 12px; /* rounded-xl */
 ```
 
 ---
@@ -473,10 +481,12 @@ box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
 **Tailwind:**
 
 ```jsx
-<button className={`px-5 py-2.5 rounded-full text-base font-medium transition-all
-  ${level === 'suave'
-    ? 'bg-blue-500 text-white border-2 border-blue-400 ring-2 ring-blue-500 ring-opacity-30'
-    : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'
+<button
+  className={`px-5 py-2.5 rounded-full text-base font-medium transition-all
+  ${
+    level === 'suave'
+      ? 'bg-blue-500 text-white border-2 border-blue-400 ring-2 ring-blue-500 ring-opacity-30'
+      : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'
   }`}
 >
   😐 Suave
@@ -580,7 +590,7 @@ confetti({
   particleCount: 150,
   spread: 80,
   origin: { y: 0.6 },
-  colors: ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6']
+  colors: ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'],
 });
 ```
 
@@ -629,7 +639,9 @@ confetti({
 **JavaScript:**
 
 ```tsx
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)',
+).matches;
 
 if (!prefersReducedMotion) {
   confetti();
@@ -688,17 +700,13 @@ lg:  1024px → Desktops (não aplicável - single page)
 **Headlines:**
 
 ```jsx
-<h1 className="text-5xl sm:text-7xl md:text-9xl font-extrabold">
-  É SEXTA!
-</h1>
+<h1 className="text-5xl sm:text-7xl md:text-9xl font-extrabold">É SEXTA!</h1>
 ```
 
 **Countdown:**
 
 ```jsx
-<div className="text-3xl sm:text-5xl md:text-6xl font-mono">
-  2:14:23:45
-</div>
+<div className="text-3xl sm:text-5xl md:text-6xl font-mono">2:14:23:45</div>
 ```
 
 **Botões:**
@@ -728,9 +736,7 @@ lg:  1024px → Desktops (não aplicável - single page)
 **Max Content Width (se necessário):**
 
 ```jsx
-<div className="max-w-2xl mx-auto">
-  {content}
-</div>
+<div className="max-w-2xl mx-auto">{content}</div>
 ```
 
 ---
@@ -915,13 +921,15 @@ import { Twitter, MessageCircle, Copy, Check } from 'lucide-react';
 ```jsx
 export function FridayScreen() {
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
     if (!prefersReducedMotion) {
       confetti({
         particleCount: 150,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6']
+        colors: ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'],
       });
     }
   }, []);

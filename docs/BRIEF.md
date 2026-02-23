@@ -48,11 +48,11 @@ Rir da própria situação, compartilhar a dor coletiva com colegas, e ter um mo
 
 ### Vs Alternativas Atuais
 
-| Alternativa | Problema | Nossa Solução |
-|-------------|----------|---------------|
+| Alternativa             | Problema                         | Nossa Solução                         |
+| ----------------------- | -------------------------------- | ------------------------------------- |
 | isitfriday.com (inglês) | Sem contexto cultural brasileiro | 100% português com referências locais |
-| Calendário manual | Chato e sem graça | Dramático e compartilhável |
-| Memes do Twitter | Efêmeros, não consistentes | Site permanente e confiável |
+| Calendário manual       | Chato e sem graça                | Dramático e compartilhável            |
+| Memes do Twitter        | Efêmeros, não consistentes       | Site permanente e confiável           |
 
 ---
 
@@ -86,12 +86,12 @@ MVP focado em validar viralização orgânica. Monetização (se houver) será c
 
 ### Métricas Secundárias
 
-| Métrica | Baseline | Target (3m) | Como Medir |
-|---------|----------|-------------|------------|
-| Taxa de compartilhamento | 0% | 15% | Event tracking (share button) |
-| Tempo médio na página | 0s | 20s | Analytics |
-| Retorno semanal (sexta) | 0% | 30% | Cohort analysis |
-| Bounce rate | 100% | <60% | Analytics |
+| Métrica                  | Baseline | Target (3m) | Como Medir                    |
+| ------------------------ | -------- | ----------- | ----------------------------- |
+| Taxa de compartilhamento | 0%       | 15%         | Event tracking (share button) |
+| Tempo médio na página    | 0s       | 20s         | Analytics                     |
+| Retorno semanal (sexta)  | 0%       | 30%         | Cohort analysis               |
+| Bounce rate              | 100%     | <60%        | Analytics                     |
 
 ---
 
@@ -123,12 +123,12 @@ MVP focado em validar viralização orgânica. Monetização (se houver) será c
 
 ## ⏱️ Timeline
 
-| Milestone | Prazo | Status |
-|-----------|-------|--------|
-| MVP pronto | 3-5 dias | 🔄 In progress |
-| Testes com amigos | +1 dia | ⏳ Pending |
-| Deploy produção | +1 dia | ⏳ Pending |
-| Compartilhar em redes sociais | +1 dia | ⏳ Pending |
+| Milestone                     | Prazo    | Status         |
+| ----------------------------- | -------- | -------------- |
+| MVP pronto                    | 3-5 dias | 🔄 In progress |
+| Testes com amigos             | +1 dia   | ⏳ Pending     |
+| Deploy produção               | +1 dia   | ⏳ Pending     |
+| Compartilhar em redes sociais | +1 dia   | ⏳ Pending     |
 
 **Tempo estimado total:** 5-7 dias (1 semana)
 
@@ -136,12 +136,12 @@ MVP focado em validar viralização orgânica. Monetização (se houver) será c
 
 ## 🚨 Riscos Principais
 
-| Risco | Probabilidade | Impacto | Mitigação |
-|-------|---------------|---------|-----------|
-| Frases ficarem repetitivas | Média | Alto | Banco com 30+ frases por nível, rotação aleatória |
-| Não viralizar organicamente | Alta | Médio | OG image dinâmica + fácil compartilhamento |
-| Performance ruim em mobile | Baixa | Médio | Mobile-first, Core Web Vitals antes do launch |
-| Concorrentes copiarem | Baixa | Baixo | Lançar rápido, ser o primeiro/original |
+| Risco                       | Probabilidade | Impacto | Mitigação                                         |
+| --------------------------- | ------------- | ------- | ------------------------------------------------- |
+| Frases ficarem repetitivas  | Média         | Alto    | Banco com 30+ frases por nível, rotação aleatória |
+| Não viralizar organicamente | Alta          | Médio   | OG image dinâmica + fácil compartilhamento        |
+| Performance ruim em mobile  | Baixa         | Médio   | Mobile-first, Core Web Vitals antes do launch     |
+| Concorrentes copiarem       | Baixa         | Baixo   | Lançar rápido, ser o primeiro/original            |
 
 ---
 

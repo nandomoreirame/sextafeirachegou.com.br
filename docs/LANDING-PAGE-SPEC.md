@@ -16,12 +16,12 @@ Fazer o visitante **imediatamente entender e se divertir com a resposta**, geran
 
 ### Métricas de Sucesso
 
-| Métrica | Target | Como Medir |
-|---------|--------|------------|
-| Conversion rate (share) | 15% | GA4 events (click share button) |
-| Time on page | 20s | GA4 |
-| Bounce rate | <60% | GA4 |
-| Scroll depth | 100% (one-page) | GA4 scroll tracking |
+| Métrica                 | Target          | Como Medir                      |
+| ----------------------- | --------------- | ------------------------------- |
+| Conversion rate (share) | 15%             | GA4 events (click share button) |
+| Time on page            | 20s             | GA4                             |
+| Bounce rate             | <60%            | GA4                             |
+| Scroll depth            | 100% (one-page) | GA4 scroll tracking             |
 
 ---
 
@@ -29,10 +29,10 @@ Fazer o visitante **imediatamente entender e se divertir com a resposta**, geran
 
 **Estilo Visual:**
 
-- [X] Minimalista/Clean (Linear, Resend)
+- [x] Minimalista/Clean (Linear, Resend)
 - [ ] Colorful/Playful (Notion, Canva)
-- [X] Modern SaaS (Linear, Stripe)
-- [X] Dark mode padrão
+- [x] Modern SaaS (Linear, Stripe)
+- [x] Dark mode padrão
 
 **Prioridades:**
 
@@ -253,8 +253,8 @@ Fazer o visitante **imediatamente entender e se divertir com a resposta**, geran
 
 ```css
 --level-inactive: #27272a; /* Gray-800 */
---level-active: #3b82f6;   /* Blue-500 */
---level-hover: #1e293b;    /* Gray-900 */
+--level-active: #3b82f6; /* Blue-500 */
+--level-hover: #1e293b; /* Gray-900 */
 ```
 
 ### Typography
@@ -312,7 +312,7 @@ font-weight: 500;
 ### Border Radius
 
 ```css
---radius-sm: 8px;  /* Botões */
+--radius-sm: 8px; /* Botões */
 --radius-md: 12px; /* Pills */
 --radius-lg: 16px; /* Cards (se houver) */
 --radius-full: 9999px; /* Pills de nível */
@@ -458,13 +458,13 @@ box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
 
 ## 🚀 Performance Targets
 
-| Metric | Target | Tool |
-|--------|--------|------|
-| First Contentful Paint | < 1s | Lighthouse |
-| Largest Contentful Paint | < 1.5s | Lighthouse |
-| Time to Interactive | < 2s | Lighthouse |
-| Cumulative Layout Shift | < 0.1 | Lighthouse |
-| Total page size | < 200KB | DevTools Network |
+| Metric                   | Target  | Tool             |
+| ------------------------ | ------- | ---------------- |
+| First Contentful Paint   | < 1s    | Lighthouse       |
+| Largest Contentful Paint | < 1.5s  | Lighthouse       |
+| Time to Interactive      | < 2s    | Lighthouse       |
+| Cumulative Layout Shift  | < 0.1   | Lighthouse       |
+| Total page size          | < 200KB | DevTools Network |
 
 **Optimization:**
 
@@ -483,10 +483,11 @@ box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
 **Logic:**
 
 ```tsx
-const isFriday = new Date().toLocaleString('en-US', {
-  timeZone: 'America/Sao_Paulo',
-  weekday: 'long'
-}) === 'Friday';
+const isFriday =
+  new Date().toLocaleString('en-US', {
+    timeZone: 'America/Sao_Paulo',
+    weekday: 'long',
+  }) === 'Friday';
 
 return isFriday ? <FridayScreen /> : <NotFridayScreen />;
 ```
@@ -535,7 +536,7 @@ const handleShare = async () => {
     await navigator.share({
       title: 'É Sexta?',
       text: 'Descubra se é sexta com drama:',
-      url: 'https://sextafeirachegou.com.br'
+      url: 'https://sextafeirachegou.com.br',
     });
   } else {
     // Fallback: Copy to clipboard ou link direto
