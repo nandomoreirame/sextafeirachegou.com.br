@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
-import { RefreshCw } from 'lucide-react';
-import { getDaysUntilFriday } from '@/utils/time';
 import { getRandomPhrase, type DesperationLevel } from '@/data/phrases';
+import { getDaysUntilFriday } from '@/utils/time';
+import { RefreshCw } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
 import { Countdown } from './Countdown';
 import { SettingsButton } from './SettingsButton';
 import { ShareButtons } from './ShareButtons';
@@ -56,14 +56,14 @@ export function NotFridayScreen() {
   return (
     <div
       data-testid="not-friday-screen"
-      className="flex h-screen w-full items-center justify-center bg-[#0a0a0a] px-4"
+      className="flex min-h-dvh w-full items-center justify-center bg-[#0a0a0a] px-4"
     >
       <div className="space-y-8 text-center">
         <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-7xl md:text-9xl">
           NÃO É SEXTA
         </h1>
 
-        <div className="flex items-center justify-center gap-3">
+        <div className="flex flex-col items-center justify-center gap-3 md:flex-row">
           <p
             data-testid="desperation-phrase"
             className="text-xl text-red-400 sm:text-2xl md:text-3xl"
@@ -73,7 +73,7 @@ export function NotFridayScreen() {
           <button
             onClick={handleShuffle}
             aria-label="Trocar frase"
-            className="rounded-full p-1.5 text-red-400/60 transition-colors hover:bg-white/10 hover:text-red-400"
+            className="rounded-full p-1.5 text-gray-400/60 transition-colors hover:bg-white/10 hover:text-gray-400"
           >
             <RefreshCw className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
