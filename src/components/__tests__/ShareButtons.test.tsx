@@ -3,18 +3,17 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ShareButtons } from '../ShareButtons';
 
+const TEST_SHARE_TEXT =
+  'Só checando se já é sexta... NÃO É SEXTA! Respire fundo, logo é sexta.';
+
 describe('ShareButtons', () => {
   let mockWriteText: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
-    // Mock clipboard API
     mockWriteText = vi.fn().mockResolvedValue(undefined);
-
-    // Delete existing clipboard if present
 
     delete (navigator as unknown as Record<string, unknown>).clipboard;
 
-    // Define new clipboard mock
     Object.defineProperty(navigator, 'clipboard', {
       value: {
         writeText: mockWriteText,
@@ -25,7 +24,7 @@ describe('ShareButtons', () => {
   });
 
   it('should render Twitter, WhatsApp, and Copy Link buttons', () => {
-    render(<ShareButtons />);
+    render(<ShareButtons shareText={TEST_SHARE_TEXT} />);
 
     expect(
       screen.getByRole('button', { name: /twitter/i }),
@@ -36,29 +35,30 @@ describe('ShareButtons', () => {
     expect(screen.getByRole('button', { name: /copiar/i })).toBeInTheDocument();
   });
 
-  it('should copy link to clipboard when copy button is clicked', async () => {
+  it('should copy full share text with URL when copy button is clicked', async () => {
     const user = userEvent.setup();
 
-    // Setup spy on navigator.clipboard.writeText directly
     const writeTextSpy = vi.spyOn(navigator.clipboard, 'writeText');
 
-    render(<ShareButtons />);
+    render(<ShareButtons shareText={TEST_SHARE_TEXT} />);
 
     await user.click(screen.getByRole('button', { name: /copiar/i }));
 
     expect(writeTextSpy).toHaveBeenCalledWith(
-      'https://sextafeirachegou.com.br',
+      `${TEST_SHARE_TEXT} https://sextafeirachegou.com.br`,
     );
 
     writeTextSpy.mockRestore();
   });
 
-  it('should show feedback text after copying', async () => {
+  it('should show check icon after copying', async () => {
     const user = userEvent.setup();
-    render(<ShareButtons />);
+    render(<ShareButtons shareText={TEST_SHARE_TEXT} />);
 
     await user.click(screen.getByRole('button', { name: /copiar/i }));
 
-    expect(screen.getByText(/copiado/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /copiado/i }),
+    ).toBeInTheDocument();
   });
 });
