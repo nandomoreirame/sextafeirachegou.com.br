@@ -1,16 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { FridayApp } from '../components/FridayApp';
 import '@/styles/starwind.css';
 ---
 
 <Layout>
-  <main
-    class="flex min-h-screen items-center justify-center"
-    role="main"
-    aria-label="Sexta-feira Chegou?"
-  >
-    <h1 class="text-5xl font-extrabold tracking-tight sm:text-7xl md:text-9xl">
-      Sexta-feira Chegou?
-    </h1>
+  <main role="main" aria-label="Sexta-feira Chegou?">
+    <FridayApp client:load />
   </main>
+  <noscript>
+    <div
+      class="flex h-screen w-full items-center justify-center bg-[#0a0a0a] px-4"
+    >
+      <div class="space-y-4 text-center">
+        <h1
+          class="text-5xl font-extrabold tracking-tight text-white sm:text-7xl md:text-9xl"
+        >
+          Sexta-feira Chegou?
+        </h1>
+        <p class="text-xl text-gray-400">Ative o JavaScript para descobrir!</p>
+      </div>
+    </div>
+  </noscript>
+  <footer
+    class="fixed right-0 bottom-0 left-0 p-4 text-center text-xs text-gray-500 opacity-50"
+  >
+    sextafeirachegou.com.br
+  </footer>
 </Layout>
