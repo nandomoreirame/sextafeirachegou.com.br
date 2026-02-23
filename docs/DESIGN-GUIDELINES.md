@@ -728,7 +728,7 @@ lg:  1024px → Desktops (não aplicável - single page)
 **Full Viewport (100vh):**
 
 ```jsx
-<div className="h-screen w-full flex flex-col items-center justify-center px-4">
+<div className="min-h-dvh w-full flex flex-col items-center justify-center px-4">
   {content}
 </div>
 ```
@@ -840,7 +840,7 @@ import { Twitter, MessageCircle, Copy, Check } from 'lucide-react';
 ### Full-Screen Centered
 
 ```jsx
-<div className="h-screen w-full flex flex-col items-center justify-center px-4 sm:px-6">
+<div className="min-h-dvh w-full flex flex-col items-center justify-center px-4 sm:px-6">
   <div className="text-center space-y-8">
     {/* Headline */}
     {/* Countdown/Frase */}
@@ -935,7 +935,7 @@ export function FridayScreen() {
   }, []);
 
   return (
-    <div className="h-screen w-full flex items-center justify-center px-4 bg-gradient-to-br from-green-600 to-blue-600">
+    <div className="min-h-dvh w-full flex items-center justify-center px-4 bg-gradient-to-br from-green-600 to-blue-600">
       <div className="text-center space-y-8">
         {/* Headline */}
         <h1 className="text-5xl sm:text-7xl md:text-9xl font-extrabold text-white tracking-tight animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -986,7 +986,7 @@ export function NotFridayScreen() {
   }, []);
 
   return (
-    <div className="h-screen w-full flex items-center justify-center px-4 bg-[#0a0a0a]">
+    <div className="min-h-dvh w-full flex items-center justify-center px-4 bg-[#0a0a0a]">
       <div className="text-center space-y-8">
         {/* Headline */}
         <h1 className="text-5xl sm:text-7xl md:text-9xl font-extrabold text-white tracking-tight">

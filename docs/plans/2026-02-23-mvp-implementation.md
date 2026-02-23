@@ -1268,7 +1268,7 @@ export function FridayScreen() {
   return (
     <div
       data-testid="friday-screen"
-      className="flex h-screen w-full items-center justify-center bg-gradient-to-br from-green-600 to-blue-600 px-4"
+      className="flex min-h-dvh w-full items-center justify-center bg-gradient-to-br from-green-600 to-blue-600 px-4"
     >
       <div className="text-center space-y-8">
         <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-7xl md:text-9xl">
@@ -1519,7 +1519,7 @@ export function NotFridayScreen() {
   return (
     <div
       data-testid="not-friday-screen"
-      className="flex h-screen w-full items-center justify-center bg-[#0a0a0a] px-4"
+      className="flex min-h-dvh w-full items-center justify-center bg-[#0a0a0a] px-4"
     >
       <div className="text-center space-y-8">
         <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-7xl md:text-9xl">
@@ -1709,7 +1709,7 @@ import { FridayApp } from '../components/FridayApp';
   </main>
   <noscript>
     <div
-      class="flex h-screen w-full items-center justify-center bg-[#0a0a0a] px-4"
+      class="flex min-h-dvh w-full items-center justify-center bg-[#0a0a0a] px-4"
     >
       <div class="text-center space-y-4">
         <h1
@@ -1796,16 +1796,16 @@ The FridayScreen and NotFridayScreen handle their own backgrounds. The body shou
 In `src/layouts/Layout.astro`, change the body class:
 
 ```html
-<body class="min-h-screen bg-[#0a0a0a] text-white antialiased"></body>
+<body class="min-h-dvh bg-[#0a0a0a] text-white antialiased"></body>
 ```
 
 to:
 
 ```html
-<body class="min-h-screen text-white antialiased"></body>
+<body class="min-h-dvh text-white antialiased"></body>
 ```
 
-The screens (FridayScreen and NotFridayScreen) set their own `h-screen` and background, so the body should be transparent.
+The screens (FridayScreen and NotFridayScreen) set their own `min-h-dvh` and background, so the body should be transparent.
 
 **Step 2: Verify build**
 
