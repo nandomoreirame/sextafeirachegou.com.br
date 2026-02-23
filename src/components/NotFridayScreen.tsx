@@ -1,8 +1,13 @@
-import { getRandomPhrase, type DesperationLevel } from '@/data/phrases';
+import {
+  getRandomPhrase,
+  type DesperationLevel,
+  type PhraseEntry,
+} from '@/data/phrases';
 import { getDaysUntilFriday } from '@/utils/time';
 import { RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Countdown } from './Countdown';
+import { GifBackground } from './GifBackground';
 import { SettingsButton } from './SettingsButton';
 import { ShareButtons } from './ShareButtons';
 
@@ -31,7 +36,7 @@ function saveLevel(level: DesperationLevel): void {
 
 export function NotFridayScreen() {
   const [level, setLevel] = useState<DesperationLevel>(DEFAULT_LEVEL);
-  const [phrase, setPhrase] = useState('');
+  const [phrase, setPhrase] = useState<PhraseEntry>({ text: '', gif: '' });
   const daysUntil = getDaysUntilFriday();
 
   useEffect(() => {
@@ -51,14 +56,16 @@ export function NotFridayScreen() {
     setPhrase(getRandomPhrase(level, daysUntil));
   }, [level, daysUntil]);
 
-  const shareText = `Só checando se já é sexta... NÃO É SEXTA! ${phrase}`;
+  const shareText = `Só checando se já é sexta... JÁ É SEXTA? ${phrase.text}`;
 
   return (
     <div
       data-testid="not-friday-screen"
-      className="flex min-h-dvh w-full items-center justify-center bg-[#0a0a0a] px-4"
+      className="relative flex min-h-dvh w-full items-center justify-center bg-[#0a0a0a] px-4"
     >
-      <div className="space-y-8 text-center">
+      <GifBackground gif={phrase.gif} />
+
+      <div className="relative z-10 space-y-8 text-center">
         <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-7xl md:text-9xl">
           NÃO É SEXTA
         </h1>
@@ -68,7 +75,7 @@ export function NotFridayScreen() {
             data-testid="desperation-phrase"
             className="text-xl text-red-400 sm:text-2xl md:text-3xl"
           >
-            {phrase}
+            {phrase.text}
           </p>
           <button
             onClick={handleShuffle}
