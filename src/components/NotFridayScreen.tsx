@@ -1,8 +1,9 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { RefreshCw } from 'lucide-react';
 import { getDaysUntilFriday } from '@/utils/time';
 import { getRandomPhrase, type DesperationLevel } from '@/data/phrases';
 import { Countdown } from './Countdown';
-import { LevelSelector } from './LevelSelector';
+import { SettingsButton } from './SettingsButton';
 import { ShareButtons } from './ShareButtons';
 
 const DEFAULT_LEVEL: DesperationLevel = 'medio';
@@ -30,21 +31,27 @@ function saveLevel(level: DesperationLevel): void {
 
 export function NotFridayScreen() {
   const [level, setLevel] = useState<DesperationLevel>(DEFAULT_LEVEL);
+  const [phrase, setPhrase] = useState('');
   const daysUntil = getDaysUntilFriday();
-
-  const phrase = useMemo(
-    () => getRandomPhrase(level, daysUntil),
-    [level, daysUntil],
-  );
 
   useEffect(() => {
     setLevel(loadLevel());
   }, []);
 
+  useEffect(() => {
+    setPhrase(getRandomPhrase(level, daysUntil));
+  }, [level, daysUntil]);
+
   const handleLevelChange = useCallback((newLevel: DesperationLevel) => {
     setLevel(newLevel);
     saveLevel(newLevel);
   }, []);
+
+  const handleShuffle = useCallback(() => {
+    setPhrase(getRandomPhrase(level, daysUntil));
+  }, [level, daysUntil]);
+
+  const shareText = `Só checando se já é sexta... NÃO É SEXTA! ${phrase}`;
 
   return (
     <div
@@ -56,19 +63,28 @@ export function NotFridayScreen() {
           NÃO É SEXTA
         </h1>
 
+        <div className="flex items-center justify-center gap-3">
+          <p
+            data-testid="desperation-phrase"
+            className="text-xl text-red-400 sm:text-2xl md:text-3xl"
+          >
+            {phrase}
+          </p>
+          <button
+            onClick={handleShuffle}
+            aria-label="Trocar frase"
+            className="rounded-full p-1.5 text-red-400/60 transition-colors hover:bg-white/10 hover:text-red-400"
+          >
+            <RefreshCw className="h-4 w-4 sm:h-5 sm:w-5" />
+          </button>
+        </div>
+
         <Countdown />
 
-        <p
-          data-testid="desperation-phrase"
-          className="text-xl text-red-400 sm:text-2xl md:text-3xl"
-        >
-          {phrase}
-        </p>
-
-        <LevelSelector currentLevel={level} onChange={handleLevelChange} />
-
-        <ShareButtons />
+        <ShareButtons shareText={shareText} />
       </div>
+
+      <SettingsButton currentLevel={level} onLevelChange={handleLevelChange} />
     </div>
   );
 }

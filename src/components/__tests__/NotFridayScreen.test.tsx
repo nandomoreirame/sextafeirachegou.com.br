@@ -67,11 +67,26 @@ describe('NotFridayScreen', () => {
     expect(phrase.textContent).not.toBe('');
   });
 
-  it('should render the level selector', () => {
+  it('should render the settings button', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-02-23T12:00:00Z'));
 
     render(<NotFridayScreen />);
+    expect(
+      screen.getByRole('button', { name: /configurações/i }),
+    ).toBeInTheDocument();
+  });
+
+  it('should show level selector when settings is opened', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-02-23T12:00:00Z'));
+
+    render(<NotFridayScreen />);
+
+    vi.useRealTimers();
+    const user = userEvent.setup();
+
+    await user.click(screen.getByRole('button', { name: /configurações/i }));
     expect(screen.getByRole('radiogroup')).toBeInTheDocument();
   });
 
@@ -85,11 +100,16 @@ describe('NotFridayScreen', () => {
     ).toBeInTheDocument();
   });
 
-  it('should default to medio level', () => {
+  it('should default to medio level', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-02-23T12:00:00Z'));
 
     render(<NotFridayScreen />);
+
+    vi.useRealTimers();
+    const user = userEvent.setup();
+
+    await user.click(screen.getByRole('button', { name: /configurações/i }));
     const medioButton = screen.getByRole('radio', { name: /médio/i });
     expect(medioButton).toHaveAttribute('aria-checked', 'true');
   });
@@ -102,6 +122,8 @@ describe('NotFridayScreen', () => {
 
     vi.useRealTimers();
     const user = userEvent.setup();
+
+    await user.click(screen.getByRole('button', { name: /configurações/i }));
 
     const existencialBtn = screen.getByRole('radio', {
       name: /existencial/i,
@@ -120,6 +142,7 @@ describe('NotFridayScreen', () => {
     vi.useRealTimers();
     const user = userEvent.setup();
 
+    await user.click(screen.getByRole('button', { name: /configurações/i }));
     await user.click(screen.getByRole('radio', { name: /existencial/i }));
 
     expect(localStorage.setItem).toHaveBeenCalledWith(
