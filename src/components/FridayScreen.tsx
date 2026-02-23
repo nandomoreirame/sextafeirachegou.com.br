@@ -23,6 +23,8 @@ export function FridayScreen() {
     }
   }, []);
 
+  const shareText = `Só checando se já é sexta... É SEXTA! ${phrase}`;
+
   return (
     <div
       data-testid="friday-screen"
@@ -40,7 +42,7 @@ export function FridayScreen() {
           {phrase}
         </p>
 
-        <ShareButtons />
+        <ShareButtons shareText={shareText} />
       </div>
     </div>
   );
