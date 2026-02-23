@@ -1,5 +1,19 @@
-import { useState, useCallback } from 'react';
-import { Twitter, Copy, Check } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
+import { useCallback, useState } from 'react';
+
+function XIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -56,7 +70,7 @@ export function ShareButtons({ shareText }: ShareButtonsProps) {
         aria-label="Compartilhar no Twitter"
         className={`${buttonBase} bg-[#1da1f2] hover:bg-[#1a8cd8]`}
       >
-        <Twitter className="h-5 w-5" />
+        <XIcon className="h-5 w-5" />
       </button>
 
       <button
