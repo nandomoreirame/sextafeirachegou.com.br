@@ -39,18 +39,38 @@ describe('DESPERATION_PHRASES', () => {
     expect(DESPERATION_PHRASES.existencial.length).toBeGreaterThanOrEqual(10);
   });
 
-  it('should have unique phrases within each level', () => {
+  it('should have unique phrase texts within each level', () => {
     for (const level of DESPERATION_LEVELS) {
-      const phrases = DESPERATION_PHRASES[level];
-      const unique = new Set(phrases);
-      expect(unique.size).toBe(phrases.length);
+      const texts = DESPERATION_PHRASES[level].map((p) => p.text);
+      const unique = new Set(texts);
+      expect(unique.size).toBe(texts.length);
+    }
+  });
+
+  it('should have unique gif filenames within each level', () => {
+    for (const level of DESPERATION_LEVELS) {
+      const gifs = DESPERATION_PHRASES[level].map((p) => p.gif);
+      const unique = new Set(gifs);
+      expect(unique.size).toBe(gifs.length);
     }
   });
 
   it('should have no empty phrases', () => {
     for (const level of DESPERATION_LEVELS) {
       for (const phrase of DESPERATION_PHRASES[level]) {
-        expect(phrase.trim().length).toBeGreaterThan(0);
+        expect(phrase.text.trim().length).toBeGreaterThan(0);
+        expect(phrase.gif.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('each entry should have text and gif fields', () => {
+    for (const level of DESPERATION_LEVELS) {
+      for (const phrase of DESPERATION_PHRASES[level]) {
+        expect(phrase).toHaveProperty('text');
+        expect(phrase).toHaveProperty('gif');
+        expect(typeof phrase.text).toBe('string');
+        expect(typeof phrase.gif).toBe('string');
       }
     }
   });
@@ -61,37 +81,39 @@ describe('FRIDAY_PHRASES', () => {
     expect(FRIDAY_PHRASES.length).toBeGreaterThanOrEqual(5);
   });
 
-  it('should have unique phrases', () => {
-    const unique = new Set(FRIDAY_PHRASES);
-    expect(unique.size).toBe(FRIDAY_PHRASES.length);
+  it('should have unique phrase texts', () => {
+    const texts = FRIDAY_PHRASES.map((p) => p.text);
+    const unique = new Set(texts);
+    expect(unique.size).toBe(texts.length);
   });
 
   it('should have no empty phrases', () => {
     for (const phrase of FRIDAY_PHRASES) {
-      expect(phrase.trim().length).toBeGreaterThan(0);
+      expect(phrase.text.trim().length).toBeGreaterThan(0);
+      expect(phrase.gif.trim().length).toBeGreaterThan(0);
     }
   });
 });
 
 describe('getRandomPhrase', () => {
-  it('should return a string', () => {
+  it('should return a PhraseEntry with text and gif', () => {
     const phrase = getRandomPhrase('medio', 3);
-    expect(typeof phrase).toBe('string');
-    expect(phrase.length).toBeGreaterThan(0);
+    expect(typeof phrase.text).toBe('string');
+    expect(typeof phrase.gif).toBe('string');
+    expect(phrase.text.length).toBeGreaterThan(0);
+    expect(phrase.gif.length).toBeGreaterThan(0);
   });
 
   it('should interpolate X with daysRemaining', () => {
-    // Find a phrase with X in it from each level
     for (const level of DESPERATION_LEVELS) {
       const phrasesWithX = DESPERATION_PHRASES[level].filter((p) =>
-        p.includes('X'),
+        p.text.includes('X'),
       );
       if (phrasesWithX.length > 0) {
-        // Call many times to get a phrase with X interpolated
         let foundInterpolated = false;
         for (let i = 0; i < 200; i++) {
           const result = getRandomPhrase(level, 5);
-          if (result.includes('5') && !result.includes('X')) {
+          if (result.text.includes('5') && !result.text.includes('X')) {
             foundInterpolated = true;
             break;
           }
@@ -102,25 +124,34 @@ describe('getRandomPhrase', () => {
   });
 
   it('should return a phrase from the correct level', () => {
-    // Run many times to verify phrases come from the right bank
     for (const level of DESPERATION_LEVELS) {
       for (let i = 0; i < 50; i++) {
         const result = getRandomPhrase(level, 3);
-        // The result should be one of the phrases (with X replaced by 3)
-        const possiblePhrases = DESPERATION_PHRASES[level].map((p) =>
-          p.replace(/X/g, '3'),
+        const possibleTexts = DESPERATION_PHRASES[level].map((p) =>
+          p.text.replace(/X/g, '3'),
         );
-        expect(possiblePhrases).toContain(result);
+        expect(possibleTexts).toContain(result.text);
+      }
+    }
+  });
+
+  it('should return a gif matching the phrase', () => {
+    for (const level of DESPERATION_LEVELS) {
+      for (let i = 0; i < 50; i++) {
+        const result = getRandomPhrase(level, 3);
+        const possibleGifs = DESPERATION_PHRASES[level].map((p) => p.gif);
+        expect(possibleGifs).toContain(result.gif);
       }
     }
   });
 });
 
 describe('getRandomFridayPhrase', () => {
-  it('should return a phrase from FRIDAY_PHRASES', () => {
+  it('should return a PhraseEntry from FRIDAY_PHRASES', () => {
     for (let i = 0; i < 50; i++) {
       const phrase = getRandomFridayPhrase();
-      expect(FRIDAY_PHRASES).toContain(phrase);
+      const possibleTexts = FRIDAY_PHRASES.map((p) => p.text);
+      expect(possibleTexts).toContain(phrase.text);
     }
   });
 });
