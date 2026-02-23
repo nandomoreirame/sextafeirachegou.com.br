@@ -1,7 +1,7 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { FridayApp } from '../components/FridayApp';
 import '@/styles/starwind.css';
+import { FridayApp } from '../components/FridayApp';
+import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
@@ -23,8 +23,27 @@ import '@/styles/starwind.css';
     </div>
   </noscript>
   <footer
-    class="fixed right-0 bottom-0 left-0 p-4 text-center text-xs text-gray-500 opacity-50"
+    class="fixed right-0 bottom-0 left-0 p-4 text-center text-xs text-gray-500 opacity-60 hover:opacity-100"
   >
-    sextafeirachegou.com.br
+    Desenvolvido com 🤎 de São Paulo / Brasil.
+    <span class="block">
+      Por{' '}
+      <a
+        href="https://nandomoreira.dev"
+        class="text-yellow-600 no-underline hover:text-yellow-400 hover:underline"
+        target="_blank"
+        title="Por Fernando Moreira"
+      >
+        Fernando Moreira
+      </a>. Gostou?
+      <a
+        href="https://link.mercadopago.com.br/nandomoreira"
+        class="text-yellow-600 no-underline hover:text-yellow-400 hover:underline"
+        target="_blank"
+        title="Gostou? Faça uma doação <3"
+      >
+        Faça uma doação.
+      </a>
+    </span>
   </footer>
 </Layout>
